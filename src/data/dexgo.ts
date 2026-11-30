@@ -1,6 +1,6 @@
 // Data for the DexGO project page (/dexgo/, src/pages/index.astro).
-// Strings that start with "TODO" are placeholders and are not rendered (BibTeX); links with an empty `href` are
-// shown as muted "soon" chips when `soon` is set (Paper, Code) and left out otherwise.
+// Strings that start with "TODO" are placeholders and are not rendered; links with an empty `href` are
+// shown as muted "soon" chips when `soon` is set (Code) and left out otherwise.
 // Every clip's frame size is read from its file at build time, so a missing file fails the build.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -484,5 +484,13 @@ export const dexgoPage = {
       caption: 'Training range: long axis 10–\u206032\u00a0cm, short axes 3–\u20605\u00a0cm'
     }
   },
-  bibtex: 'TODO: BibTeX entry'
+  bibtex: `@misc{li2026dexgo,
+  title={{DexGO}: Dexterous Grasp Transition with Object Relocation},
+  author={Jiaxin Li and Hui Zhang and Mark Zander and Mirko Meboldt},
+  year={2026},
+  eprint={2611.36195},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2611.36195}
+}`
 };

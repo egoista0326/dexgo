@@ -509,6 +509,19 @@ body.page-dexgo:not(.page-dexgo-figure) .site-shell {
   text-align: center;
 }
 
+/* The BibTeX entry: monospace on the light surface; a long line scrolls inside the box, never the page. */
+.dx-bibtex {
+  margin: 0;
+  padding: 20px 24px;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: var(--dx-surface, #f5f5f7);
+  color: var(--dx-fg);
+  font: 400 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  white-space: pre;
+  tab-size: 2;
+}
+
 .dx-prose {
   margin: 0;
   color: var(--dx-fg);
