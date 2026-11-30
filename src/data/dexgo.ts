@@ -205,9 +205,9 @@ export const dexgoPage = {
   affiliation: 'ETH Zurich',
   equalNote: 'Equal contribution',
   // Link pills of the title block (LinkChips.astro), after the filled "Interactive demo" pill (src/pages/index.astro). A link
-  // with an empty `href` is shown muted and marked "soon" when `soon` is set (Paper, Code: owner).
+  // with an empty `href` is shown muted and marked "soon" when `soon` is set (Code: owner); Paper is the arXiv page.
   links: [
-    { label: 'Paper', icon: 'paper', href: '', soon: true },
+    { label: 'Paper', icon: 'paper', href: 'https://arxiv.org/abs/2611.36195', soon: false },
     { label: 'Code', icon: 'code', href: '', soon: true }
   ] as (LinkChip & { soon: boolean })[],
   /** The title block's first pill: jumps to the Live demo part and puts focus on its start button. */
