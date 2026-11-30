@@ -522,6 +522,63 @@ body.page-dexgo:not(.page-dexgo-figure) .site-shell {
   tab-size: 2;
 }
 
+/* The copy button sits in the box's top right corner, beside the entry's first line (always short: "@misc{key,"); it
+   ends 6 + 36 = 42 px down, above the second line (20 px padding + 22.4 px line). It lies outside the scrolling <pre>,
+   so it stays put while a long line scrolls. */
+.dx-bibtex-box {
+  position: relative;
+}
+
+.dx-copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--dx-rule);
+  border-radius: 8px;
+  background: var(--dx-bg);
+  color: var(--dx-muted);
+  cursor: pointer;
+  transition:
+    border-color 150ms ease-out,
+    color 150ms ease-out;
+}
+
+.dx-copy svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dx-copy-done,
+.dx-copy[data-copied] .dx-copy-icon {
+  display: none;
+}
+
+.dx-copy[data-copied] .dx-copy-done {
+  display: block;
+}
+
+.dx-copy[data-copied] {
+  border-color: var(--dx-ink);
+  color: var(--dx-ink);
+}
+
+@media (hover: hover) {
+  .dx-copy:hover {
+    border-color: var(--dx-ink);
+    color: var(--dx-ink);
+  }
+}
+
 .dx-prose {
   margin: 0;
   color: var(--dx-fg);

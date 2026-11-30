@@ -192,3 +192,26 @@ test('the encoding formula is set large: 30 px on desktop, 24 px at 390 px, and 
     });
   }
 });
+
+test('BibTeX: the copy button copies the entry, shows a check mark, and stays above the entry\'s second line', async () => {
+  for (const options of [desktop, phone]) {
+    await onPage({ ...options, permissions: ['clipboard-read', 'clipboard-write'] }, async (page, errors) => {
+      const layout = await page.evaluate(() => {
+        const pre = document.querySelector('.dx-bibtex');
+        const style = getComputedStyle(pre);
+        const secondLine = pre.getBoundingClientRect().top + parseFloat(style.paddingTop) + parseFloat(style.lineHeight);
+        return { buttonBottom: document.querySelector('.dx-copy').getBoundingClientRect().bottom, secondLine };
+      });
+      assert.ok(layout.buttonBottom <= layout.secondLine, `button ends ${layout.buttonBottom}, second line starts ${layout.secondLine}`);
+
+      const entry = await page.textContent('.dx-bibtex code');
+      assert.match(entry, /^@misc\{/);
+      await page.click('.dx-copy');
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), entry);
+      assert.equal(await page.getAttribute('.dx-copy', 'data-copied'), 'true');
+      assert.equal(await page.textContent('[data-copy-status]'), 'Copied');
+      assert.ok(await page.isVisible('.dx-copy-done'), 'check mark shown');
+      assert.deepEqual(errors, []);
+    });
+  }
+});
